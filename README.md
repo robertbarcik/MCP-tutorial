@@ -22,6 +22,15 @@ Built in September 2026 and re-verified in November 2026 on `mcp==2.2.0` (MCP sp
 
 ---
 
+## Languages
+
+The notebooks are written in English. The whole course is also available in two translations: the explanations and the code comments are translated, while the code, the prompts and the saved outputs stay exactly as in the English original.
+
+- 🇨🇿 **Čeština:** [`translations/cs/`](translations/cs/)
+- 🇸🇰 **Slovenčina:** [`translations/sk/`](translations/sk/)
+
+Each translated notebook has its own "Open in Colab" badge. The translations were made with AI (Claude) and checked automatically so that only comments changed in the code; where a phrase is unclear, the English original decides.
+
 ## Contents
 
 1. [What MCP is, in two sentences](#what-mcp-is-in-two-sentences)

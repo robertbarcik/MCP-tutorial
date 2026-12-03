@@ -135,3 +135,26 @@ file IDs), never delete-and-reupload.
 ## Git
 
 Commit directly to `main` and push. No force-pushes, no `--no-verify`.
+
+## Translations (Czech, Slovak) and the Drive language folders
+
+Since 2026-12-03 the shared Drive folder `6. MCP (SYNCED)/course_materials (shared)` holds three
+language folders, each with the usual course structure: `EN - English` (this repo, mapping key
+`mcp`), `CZ - Čeština` (`translations/cs/`, key `mcp-cs`) and `SK - Slovenčina`
+(`translations/sk/`, key `mcp-sk`). Wherever this file names the Drive folder of the course,
+the English files now sit one level deeper, in `EN - English`.
+
+- **`translations/<lang>/` is GENERATED. Never edit it by hand.** The translated text lives in
+  `training-ops/translations/mcp/<lang>/tr/`; `training-ops/translations/nbtr.py build mcp <lang>`
+  rebuilds the whole folder (translated notebooks `*_CESTINA.ipynb` / `*_SLOVENCINA.ipynb` with
+  their own Colab badge, plus copies of everything else the course ships).
+- Only markdown cells and `#` comments are translated; code, names, prompts, outputs and cell
+  metadata (collapsed sections included) are identical to the English notebook. The builder
+  rejects anything else.
+- **A change to an English notebook is not finished until both translations are refreshed**,
+  a plain re-execution included: `nbtr.py extract mcp`, re-translate the changed blocks in
+  both `tr/` folders, `build` and `verify` for `cs` and `sk`, commit and push this repo, then
+  drive-push the three keys. `nbtr.py status` shows what is behind; `/wrap-up` runs it.
+  Full recipe: `training-ops/translations/README.md`.
+- Tools that walk the repo for notebooks (executors, linters, corner-strip tests) must skip
+  `translations/`.
